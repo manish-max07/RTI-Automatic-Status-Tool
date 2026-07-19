@@ -1,0 +1,312 @@
+
+
+
+<div id="wrapper">
+	<div id="header">
+	 <div id="emblem">
+	<img src="https://rtionline.delhi.gov.in/images/logo/logoEnglish.png" alt="national-emblem">
+	 </div>
+		<div id="logo">
+			<h1>RTI Online<br></h1>
+		</div>
+		<div id="slogan">An initiative by Govt. of NCT of Delhi
+		</div>
+	</div>
+	
+
+<!-- Start Validation Script-->
+<script type="text/javascript" charset="utf-8"></script>
+
+<script type="text/javascript">
+    jQuery(function () {
+
+        jQuery("#Email").validate({
+            expression: "if (VAL.match(/^[^\\W][a-zA-Z0-9\\_\\-\\.]+([a-zA-Z0-9\\_\\-\\.]+)*\\@[a-zA-Z0-9_]+(\\.[a-zA-Z0-9_]+)*\\.[a-zA-Z]{2,4}$/)) return true; else return false;",
+            message: "Please enter a valid Email ID"
+        });
+
+        jQuery("#6_letters_code").validate({
+            expression: "if (VAL) return true; else return false;",
+            message: "Please enter Captcha code"
+        });
+
+        jQuery("#DocumentFile").validate({
+            expression: "if (VAL) return true; else return false;",
+            message: "Please select pdf document"
+        });
+
+    });
+</script>
+
+<!-- End Validation Script-->	
+
+<script language="javascript" type="text/javascript">
+    function PrintApplication(reg)
+    {
+        var url = 'regdetails.php?regId=' + reg;
+        window.open(url, '_blank');
+        window.focus();
+    }
+</script>	
+
+<script language="javascript" src="../jquery/jquery.DOMWindow.js"></script>
+<script type="text/javascript" charset="utf-8">
+
+    function callDomWindow(url)
+    {
+        $('.fixedAjaxDOMWindow').openDOMWindow({
+            height: 560,
+            width: 1000,
+            loader: 1,
+            loaderImagePath: 'images/loader.gif',
+            loaderHeight: 14,
+            loaderWidth: 14,
+            windowSource: 'ajax',
+            windowHTTPType: 'get',
+            windowSourceURL: url
+        });
+    }
+
+</script>
+
+<script type="text/javascript">
+    function audioCaptcha() {
+        var URL = "../captcha.php";
+//alert('@@@'+URL);return false;
+        var req = getXMLHTTP();
+
+        if (req) {
+
+            req.onreadystatechange = function () {
+                if (req.readyState == 4) {
+                    // only if "OK"
+                    if (req.status == 200) {
+                        document.getElementById('captcha').innerHTML = req.responseText;
+                    } else {
+                        alert("There was a problem while using XMLHTTP:\n" + req.statusText);
+                    }
+                }
+            }
+            req.open("GET", URL, true);
+            req.send(null);
+
+        }
+    }
+    window.onload = audioCaptcha;
+</script>
+
+<!-- captcha code Script-->
+<script language="JavaScript" type="text/javascript">
+    /*....................................Old Image  captacha code.............................................*/
+    /*function refreshCaptcha()
+     {
+     var img = document.images['captchaimg'];
+     img.src = img.src.substring(0,img.src.lastIndexOf("?"))+"?rand="+Math.random()*1000;
+     }*/
+    /*....................................Old Image  captacha code end here .............................................*/
+
+    /*....................................New numeric  captacha code .............................................*/
+
+    function getXMLHTTP() { //fuction to return the xml http object
+        var xmlhttp = false;
+        try {
+            xmlhttp = new XMLHttpRequest();
+        } catch (e) {
+            try {
+                xmlhttp = new ActiveXObject("Microsoft.XMLHTTP");
+            } catch (e) {
+                try {
+                    xmlhttp = new ActiveXObject("Msxml2.XMLHTTP");
+                } catch (e1) {
+                    xmlhttp = false;
+                }
+            }
+        }
+
+        return xmlhttp;
+    }
+
+
+
+    function refreshCaptcha()
+
+    {
+
+        var URL = "../captcha.php";
+//alert('@@@'+URL);return false;
+        var req = getXMLHTTP();
+
+        if (req) {
+
+            req.onreadystatechange = function () {
+                if (req.readyState == 4) {
+                    // only if "OK"
+                    if (req.status == 200) {
+
+                        document.getElementById('captcha').innerHTML = req.responseText;
+                    } else {
+                        alert("There was a problem while using XMLHTTP:\n" + req.statusText);
+                    }
+                }
+            }
+            req.open("GET", URL, true);
+            req.send(null);
+
+        }
+
+    }
+
+
+
+    function chcekCapVal() {
+//alert(document.getElementById('6_letters_code').value);die;
+        if (document.getElementById('6_letters_code').value != '') {
+
+            if (document.getElementById('capVal').value != document.getElementById('6_letters_code').value) {
+                alert("Captcha code does not match");
+                //document.getElementById('6_letters_code').focus();
+                return false;
+            }
+        }
+    }
+
+
+    /*....................................New Numeric  captacha code end here .............................................*/
+</script>
+<!-- End captcha code Script-->
+
+
+<script type="text/javascript">
+    function printArea(areaName)
+    {
+        var printContents = document.getElementById(areaName).innerHTML;
+        var originalContents = document.body.innerHTML;
+        document.body.innerHTML = printContents;
+        window.print();
+        document.body.innerHTML = originalContents;
+    }
+</script>
+
+<div id="menu">
+		<ul><li><a href="https://rtionline.delhi.gov.in/index.php">Home</a></li><li><a href="https://rtionline.delhi.gov.in/guidelines.php?request">Submit Request</a></li><li><a href="https://rtionline.delhi.gov.in/guidelines.php?appeal">Submit First Appeal</a></li><li><a href="https://rtionline.delhi.gov.in/request/status.php?lan=E">View Status</a></li><li><a href="https://rtionline.delhi.gov.in/request/status_history.php">View History</a></li><li><a href="https://rtionline.delhi.gov.in/webservice/DateSelectWebservice.php" target="_blank">RTI Previous Reply</a></li><li><a href="https://rtionline.delhi.gov.in/FAQ-RTI-DL-Eng.pdf" target="_blank">FAQ</a></li><li><a href="https://rtionline.delhi.gov.in/request/contact.php" target="_blank">Contact Us</a></li><li class="link"><a href="https://rtionline.delhi.gov.in/UMcitizen_Eng.pdf" target="_blank">User Manual</a></li></ul><br class="clearfix">
+	</div>
+<span style="float:right; width:130px; margin:0px 1px 0px 22px; position:relative; top:-182px;">
+<select name="language" onchange="location = this.options[this.selectedIndex].value;">
+<option value="/request/status.php?lan=M">हिन्दी </option>
+<option value="/request/status.php?lan=E" selected="selected"> English</option>
+</select>
+</span>
+<div id="slider-From"><h4>Online RTI Status History Form</h4>
+    <p style="color:#1B75BC;">Note : Field marked with * are Mandatory </p>
+
+    <span style=" color:#FF0000;">Data to be entered only in English</span>
+</div>
+<div id="page">
+    <!--Start Left SideBar-->
+    <div id="content-frm">
+        	
+            
+            
+                
+                    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+                    <title>View Status</title>
+                
+
+                <form name="FrmStatus" action="/request/status.php" method="post" autocomplete="off" id="Form_1775653574">
+                    <!-- if session found create new Token -->
+    <!--end create new Token-->
+
+                                        <div class="LoginTabBody">		
+                        <table border="0" cellpadding="0" cellspacing="0" class="login-tab" align="center">
+                            <tbody><tr>
+                                <th class="LTHfirst"><samp style="color:#FF0000"><b>*</b></samp> Enter RegistrationNo :</th>
+                                <td class="LTDfirst"><input type="text" name="registration_no" id="registration_no" class="StatusInput regOnly" maxlength="21" onkeyup="this.value = this.value.toUpperCase()" value=""><reg class="question"><img src="https://rtionline.delhi.gov.in/images/questionToolTip.png" alt="hintRegNo"></reg></td>
+                            </tr>
+
+                            <tr>
+                                <th class="LTHfirst"><samp style="color:#FF0000"><b>*</b></samp>  Enter Email Id : </th>
+                                <td><input type="password" name="Email" id="Email" value="" class="StatusInput EmailOnly"></td>
+                            </tr>
+                            <input type="hidden" name="lan" value="E">
+
+                            <tr><th><samp style="color:#FF0000"><b>*</b></samp> Enter Captcha code :</th>
+                                <td>
+                                <!--<img src="https://rtionline.delhi.gov.in/captcha_code_file.php?rand=1339577248" id='captchaimg' class="captcha" alt="captchaImage"/>-->
+
+                                    <!-------------------------------------------New Captch Div Starts Here-------------------------------------------------->
+    
+                                    <div id="captcha" name="captcha">
+
+    
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <title>Untitled Document</title>
+    
+
+
+    
+
+    
+
+        
+                        <!--<input type="text" name="div_captcha"  style="font-size: 18px; color:#000; font-weight:bold; background-color:#CCC" class="Midinput alphaNumeric" value="xxt1h5" readonly="readonly"  />--> 
+            <input type="text" name="div_captcha" style="font-size:  30px; height: 32px;width: 240px; font-weight:bold;letter-spacing: 24px;filter: invert(0); color:#000; background-color:#CCC;background: url(../images/dist-new.png);" class="Midinput alphaNumeric" value="gqzde0" readonly="readonly"> 
+            <input type="hidden" name="div_captcha_hidden" id="div_captcha_hidden" value="gqzde0"> 
+        
+
+
+    
+
+</div>
+
+                                    <!-------------------------------------------New Captch Div ends Here-------------------------------------------------->
+
+                                    <input type="text" name="6_letters_code" id="6_letters_code" class="Midinput alphaNumeric" maxlength="10" autocomplete="off" onblur="chcekCapVal();">
+                                    <br>
+                                    <span style="height:41px;"><a href="javascript: refreshCaptcha();">Can not read the image? click here to refresh</a> </span>
+                                    <br>
+                                        <a href="audiofile1.php" onclick="window.open(this.href, 'popUpWindow', 'height=100,width=100,left=10,top=10,resizable=no,scrollbars=no,menubar=no');
+                                                    return false;"><img src="https://rtionline.delhi.gov.in/images/speaker-btn.png" style="position: relative; left: -190px;" alt="Image of Speaker"> </a>
+                                </td></tr>
+
+
+                            <tr>
+                                <th>&nbsp;</th>
+                                <td>
+                                    <input type="submit" name="Submit" value="Show" id="Status" class="loginBtn">
+                                    <input type="reset" value="Reset" class="loginBtn">
+                                </td>
+
+                            </tr>
+                        </tbody></table>
+                    </div>	
+                </form>	
+            <br class="clearfix">
+    </div> 
+    <!--end left Sidebar-->
+
+    <!--Start Right SideBar-->	
+    <!--<div id="sidebar">
+    </div>	-->
+    <!--End Right SideBar-->
+
+    <br class="clearfix">
+</div> <!--End Page-->
+
+
+<div id="page-bottom">
+
+	<p><a href="https://rtionline.delhi.gov.in/index.php">Home</a>| <a href="http://india.gov.in/" target="_blank">National Portal of India</a>| <a href="https://dsscic.nic.in/online-appeal-application/onlineappealapplication" target="_blank">Complaint &amp; Second Appeal to CIC</a>| <a href="https://rtionline.delhi.gov.in/FAQ-RTI-DL-Eng.pdf" target="_blank">FAQ</a>  </p>
+	
+	<p class="Copyright">Contents of the site provided by Administrative Reforms Department, Government of NCT of Delhi</p>
+	<p class="Copyright">Copyright © 2017. All rights reserved. Designed, Developed and Hosted by National Informatics Centre, New Delhi</p>
+            <p class="Copyright">
+                <img src="https://rtionline.delhi.gov.in/images/logo/niclogo.png" style="float: right;width:195px; height: 25px;margin-top: -57px;margin-right: -35px;" alt="nic-logo">
+            </p>
+		
+
+				</div> <!--end page-bottom-->
+</div>
+
+<br class="clearfix">
+
+
